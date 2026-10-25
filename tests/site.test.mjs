@@ -105,3 +105,126 @@ test('程式碼中沒有刪除檔案的呼叫', () => {
     assert.ok(!pattern.test(readFileSync(f, 'utf8')), `${path.relative(ROOT, f)} 含刪除呼叫`);
   }
 });
+
+// ── 自架字型（v0.4）──
+const HTMLS = ['index.html', 'fpv/index.html', 'tools/index.html'];
+const FONT_DIR = path.join(ROOT, 'assets/fonts');
+
+test('三頁沒有 Google Fonts 的連線', () => {
+  for (const f of HTMLS) {
+    const t = readFileSync(path.join(ROOT, f), 'utf8');
+    assert.ok(!/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(t), `${f} 還在用 Google Fonts`);
+  }
+  assert.ok(!/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(readFileSync(path.join(ROOT, 'css/style.css'), 'utf8')));
+});
+
+test('assets/fonts/ 的 woff2 都存在且合計 < 150 KB', () => {
+  const need = ['press-start-2p.woff2', 'noto-sans-tc-wght.woff2'];
+  for (const n of need) assert.ok(existsSync(path.join(FONT_DIR, n)), `缺 ${n}`);
+  const total = readdirSync(FONT_DIR).filter((n) => n.endsWith('.woff2'))
+    .reduce((s, n) => s + statSync(path.join(FONT_DIR, n)).size, 0);
+  assert.ok(total < 150 * 1024, `woff2 合計 ${total} bytes`);
+});
+
+test('preload 的字型網址與 @font-face 一致，且帶 crossorigin', () => {
+  const css = readFileSync(path.join(ROOT, 'css/style.css'), 'utf8');
+  for (const f of HTMLS) {
+    const t = readFileSync(path.join(ROOT, f), 'utf8');
+    const pre = f === 'index.html' ? '' : '../';
+    for (const n of ['press-start-2p.woff2', 'noto-sans-tc-wght.woff2']) {
+      const tag = t.match(new RegExp(`<link rel="preload"[^>]*href="${pre}assets/fonts/${n}"[^>]*>`));
+      assert.ok(tag && /crossorigin/.test(tag[0]) && /as="font"/.test(tag[0]), `${f} 缺 ${n} 的 preload`);
+      assert.ok(css.includes(`../assets/fonts/${n}`), `style.css 沒有 ${n}`);
+    }
+  }
+});
+
+test('全站文字的字元都在 Noto 子集內（chars.json 由 make_fonts.py 從 woff2 讀出）', () => {
+  const shipped = new Set(JSON.parse(readFileSync(path.join(FONT_DIR, 'chars.json'), 'utf8'))['noto-sans-tc-wght.woff2']);
+  const files = [...HTMLS, 'js/i18n.js', 'data/works.json', '404.html'].filter((f) => existsSync(path.join(ROOT, f)));
+  const lack = new Set();
+  for (const f of files) {
+    for (const ch of readFileSync(path.join(ROOT, f), 'utf8')) {
+      if (/\s/.test(ch) || ch.codePointAt(0) >= 0x1f000) continue;     // emoji 由系統字型顯示
+      if (!shipped.has(ch)) lack.add(ch);
+    }
+  }
+  assert.equal([...lack].join(''), '', '子集缺字，請執行 python3 make_fonts.py');
+});
+
+// ── SEO／分享／404／外連（v0.4 B）──
+const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
+const PAGE_URL = { 'index.html': 'https://kangup.com/', 'fpv/index.html': 'https://kangup.com/fpv/', 'tools/index.html': 'https://kangup.com/tools/' };
+
+test('三頁都有 canonical、hreflang、og／twitter、theme-color、apple-touch-icon', () => {
+  for (const f of HTMLS) {
+    const t = read(f); const u = PAGE_URL[f];
+    assert.ok(t.includes(`<link rel="canonical" href="${u}">`), `${f} canonical`);
+    assert.ok(t.includes(`hreflang="zh-Hant" href="${u}"`) && t.includes(`hreflang="en" href="${u}?lang=en"`) && t.includes(`hreflang="x-default" href="${u}"`), `${f} hreflang`);
+    for (const k of ['og:image" content="https://kangup.com/assets/og_1200x630.png', 'og:image:width" content="1200', 'og:image:height" content="630', 'og:image:alt"', 'twitter:card" content="summary_large_image', 'twitter:title"', 'twitter:description"', 'twitter:image" content="https://kangup.com/assets/og_1200x630.png', 'theme-color" content="#07070d']) {
+      assert.ok(t.includes(k), `${f} 缺 ${k}`);
+    }
+    assert.match(t, /<link rel="apple-touch-icon" href="(\.\.\/)?assets\/apple-touch-icon\.png">/, `${f} apple-touch-icon`);
+  }
+});
+
+test('首頁 JSON-LD 可 parse 且為 Person', () => {
+  const m = read('index.html').match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
+  assert.ok(m);
+  const j = JSON.parse(m[1]);
+  assert.equal(j['@type'], 'Person'); assert.equal(j.name, 'KANG'); assert.equal(j.url, 'https://kangup.com/');
+  assert.ok(j.sameAs.length && j.knowsAbout.length === 3);
+});
+
+test('robots.txt、sitemap.xml、404.html、分享圖、圖示都存在；sitemap 三頁含 hreflang', () => {
+  for (const f of ['robots.txt', 'sitemap.xml', '404.html', 'assets/og_1200x630.png', 'assets/apple-touch-icon.png', 'apple-touch-icon.png', 'favicon.ico', 'js/notfound.js']) assert.ok(existsSync(path.join(ROOT, f)), `缺 ${f}`);
+  assert.match(read('robots.txt'), /Sitemap: https:\/\/kangup\.com\/sitemap\.xml/);
+  const sm = read('sitemap.xml');
+  for (const u of Object.values(PAGE_URL)) assert.ok(sm.includes(`<loc>${u}</loc>`) && sm.includes(`hreflang="en" href="${u}?lang=en"`), u);
+  const png = readFileSync(path.join(ROOT, 'assets/og_1200x630.png'));
+  assert.equal(png.readUInt32BE(16), 1200); assert.equal(png.readUInt32BE(20), 630);
+});
+
+test('404.html 用絕對路徑（任何深度的網址都能載入）且本地檔案都存在', () => {
+  const t = read('404.html');
+  for (const m of t.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+    const rel = m[1].replace(/^\//, '');
+    if (rel) assert.ok(existsSync(path.join(ROOT, rel)), `404.html 引用不存在：${m[1]}`);
+  }
+  assert.ok(!/(?:href|src)="(?!\/|https?:|mailto:|#)/.test(t), '404.html 有相對路徑');
+});
+
+test('站外連結（instagram／github.io）都有 target=_blank rel=noopener；mailto 不加', () => {
+  for (const f of [...HTMLS, '404.html']) {
+    for (const m of read(f).matchAll(/<a\b[^>]*>/g)) {
+      const tag = m[0];
+      if (/href="https?:\/\/[^"]*(instagram\.com|github\.io)/.test(tag)) assert.ok(/target="_blank"/.test(tag) && /rel="noopener"/.test(tag), `${f}：${tag}`);
+      if (/href="mailto:/.test(tag)) assert.ok(!/target=/.test(tag), `${f} mailto 不該有 target`);
+    }
+  }
+  const w = read('js/works.js');
+  assert.equal((w.match(/a\.target = '_blank'; a\.rel = 'noopener';/g) || []).length, 3, 'works.js 三處產生的連結');
+});
+
+test('P1／P3 面板按鈕指向指定 Reel', () => {
+  const t = read('index.html');
+  assert.match(t, /href="https:\/\/www\.instagram\.com\/reel\/DaVFT9dg4Uy\/"[^>]*data-i18n="p1\.cta"/);
+  assert.match(t, /href="https:\/\/www\.instagram\.com\/reel\/DdTq23DAR59\/"[^>]*data-i18n="p3\.cta"/);
+  assert.match(t, /href="fpv\/"[^>]*data-i18n="p2\.cta"/);
+});
+
+test('主視覺與選角圖有尺寸；主視覺 fetchpriority／decoding；無行內 style；平滑捲動包在 no-preference', () => {
+  const t = read('index.html');
+  assert.match(t, /<img src="assets\/kang_banner_anim_v2\.gif" width="1024" height="512" fetchpriority="high" decoding="async"/);
+  for (const m of t.matchAll(/<img class="still"[^>]*>/g)) assert.match(m[0], /width="\d+" height="\d+"/);
+  for (const f of HTMLS) assert.ok(!/ style="/.test(read(f)), `${f} 還有行內 style`);
+  assert.match(read('css/style.css'), /@media \(prefers-reduced-motion:no-preference\)\{html\{scroll-behavior:smooth\}\}/);
+  assert.ok(!/^html\{scroll-behavior/m.test(read('css/style.css')));
+});
+
+test('每個 module script 前都有對應的 modulepreload', () => {
+  for (const f of [...HTMLS, '404.html']) {
+    const t = read(f);
+    for (const m of t.matchAll(/<script type="module" src="([^"]+)">/g)) assert.ok(t.includes(`<link rel="modulepreload" href="${m[1]}">`), `${f} 缺 ${m[1]} 的 modulepreload`);
+  }
+});

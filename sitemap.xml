@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kangup.com/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kangup.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kangup.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kangup.com/"/>
+  </url>
+  <url>
+    <loc>https://kangup.com/fpv/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kangup.com/fpv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kangup.com/fpv/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kangup.com/fpv/"/>
+  </url>
+  <url>
+    <loc>https://kangup.com/tools/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://kangup.com/tools/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kangup.com/tools/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kangup.com/tools/"/>
+  </url>
+</urlset>

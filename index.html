@@ -8,16 +8,35 @@
 <meta property="og:type" content="website">
 <meta property="og:title" data-i18n-content="home.title" content="KANG｜用工程腦飛行與出拳">
 <meta property="og:description" data-i18n-content="home.ogdesc" content="橋梁監造工程師 × FPV 飛手 × 拳擊。">
-<meta property="og:image" content="https://kangup.com/assets/kang_banner_hd_final.png">
+<meta property="og:image" content="https://kangup.com/assets/og_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-i18n-content="og.image.alt" content="KANG 的像素風分享圖：Engineered to fly. Built to fight.，三個角色依序是工程、FPV、拳擊">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" data-i18n-content="home.title" content="KANG｜用工程腦飛行與出拳">
+<meta name="twitter:description" data-i18n-content="home.ogdesc" content="橋梁監造工程師 × FPV 飛手 × 拳擊。">
+<meta name="twitter:image" content="https://kangup.com/assets/og_1200x630.png">
+<meta name="theme-color" content="#07070d">
+<link rel="canonical" href="https://kangup.com/">
+<link rel="alternate" hreflang="zh-Hant" href="https://kangup.com/">
+<link rel="alternate" hreflang="en" href="https://kangup.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://kangup.com/">
 <link rel="icon" href="assets/kang_favicon_v2.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Noto+Sans+TC:wght@400;700;900&amp;display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/press-start-2p.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/noto-sans-tc-wght.woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/sfx.js">
+<link rel="modulepreload" href="js/select.js">
+<link rel="modulepreload" href="js/works.js">
 <script type="module" src="js/i18n.js"></script>
 <script type="module" src="js/sfx.js"></script>
 <script type="module" src="js/select.js"></script>
 <script type="module" src="js/works.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"KANG","alternateName":"康慶龍 Peter Kang","jobTitle":"Bridge construction supervision engineer","url":"https://kangup.com/","sameAs":["https://instagram.com/knight0114"],"knowsAbout":["FPV","Boxing","Bridge engineering"]}
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -29,7 +48,7 @@
       <a href="#contact" data-i18n="nav.contact">合作</a>
       <button type="button" class="sfx" id="sfx-toggle" aria-pressed="true" aria-label="音效開關 / Toggle sound" data-i18n-aria="sfx.aria"><span aria-hidden="true">🔊</span></button>
       <button type="button" class="lang" id="lang-toggle" aria-label="切換語言 / Switch language"><span class="l-zh">中</span> / <span class="l-en">EN</span></button>
-      <a class="ig" href="https://instagram.com/knight0114">IG ▶</a>
+      <a class="ig" href="https://instagram.com/knight0114" target="_blank" rel="noopener">IG ▶</a>
     </div>
   </nav>
 </header>
@@ -38,7 +57,7 @@
   <div class="wrap">
     <div class="cabinet">
       <div class="screen crt">
-        <img src="assets/kang_banner_anim_v2.gif" data-i18n-alt="hero.alt" alt="KANG 像素橫幅：戴工程帽的 KANG 指向看板，無人機飛過山谷橋">
+        <img src="assets/kang_banner_anim_v2.gif" width="1024" height="512" fetchpriority="high" decoding="async" data-i18n-alt="hero.alt" alt="KANG 像素橫幅：戴工程帽的 KANG 指向看板，無人機飛過山谷橋">
       </div>
       <p class="press blink">PRESS START</p>
     </div>
@@ -62,15 +81,15 @@
     </div>
     <div class="tracks">
       <button type="button" class="sel p1" data-id="p1" aria-pressed="false" data-i18n-aria="p1.aria" aria-label="選擇工程">
-        <img class="still" src="assets/kang_engineer_static_v2.png" alt="">
+        <img class="still" src="assets/kang_engineer_static_v2.png" width="480" height="480" alt="">
         <span class="tagbar">P1 · ENGINEER</span>
       </button>
       <button type="button" class="sel p2" data-id="p2" aria-pressed="true" data-i18n-aria="p2.aria" aria-label="選擇 FPV">
-        <img class="still" src="assets/kang_avatar_static_v2.png" alt="">
+        <img class="still" src="assets/kang_avatar_static_v2.png" width="480" height="480" alt="">
         <span class="tagbar">P2 · PILOT</span>
       </button>
       <button type="button" class="sel p3" data-id="p3" aria-pressed="false" data-i18n-aria="p3.aria" aria-label="選擇拳擊">
-        <img class="still" src="assets/kang_boxing_guard_side.png" alt="">
+        <img class="still" src="assets/kang_boxing_guard_side.png" width="360" height="360" alt="">
         <span class="tagbar">P3 · BOXER</span>
       </button>
     </div>
@@ -81,7 +100,7 @@
           <h3 data-i18n="p1.title">工程</h3>
           <p class="desc" data-i18n="p1.desc">橋梁監造工程師，參與桃園復興區橋梁災害復建。</p>
         </div>
-        <a class="btn" href="https://instagram.com/knight0114" data-i18n="p1.cta">看工地空拍 →</a>
+        <a class="btn" href="https://www.instagram.com/reel/DaVFT9dg4Uy/" data-i18n="p1.cta" target="_blank" rel="noopener">看工地空拍 →</a>
       </article>
       <article class="panel p2" data-id="p2">
         <div class="panel-body">
@@ -97,7 +116,7 @@
           <h3 data-i18n="p3.title">拳擊</h3>
           <p class="desc" data-i18n="p3.desc">每週訓練日記，用姿態分析看自己的出拳。</p>
         </div>
-        <a class="btn" href="https://instagram.com/knight0114" data-i18n="p3.cta">看訓練紀錄 →</a>
+        <a class="btn" href="https://www.instagram.com/reel/DdTq23DAR59/" data-i18n="p3.cta" target="_blank" rel="noopener">看訓練紀錄 →</a>
       </article>
     </div>
   </div>
@@ -107,7 +126,7 @@
   <div class="wrap">
     <h2 class="h-px">HIGH SCORES</h2>
     <div class="board" data-works="featured"></div>
-    <noscript><p class="noscript">需要啟用 JavaScript 才能顯示作品榜；也可直接到 <a href="https://instagram.com/knight0114">IG</a> 看。</p></noscript>
+    <noscript><p class="noscript">需要啟用 JavaScript 才能顯示作品榜；也可直接到 <a href="https://instagram.com/knight0114" target="_blank" rel="noopener">IG</a> 看。</p></noscript>
   </div>
 </section>
 
@@ -115,12 +134,12 @@
   <div class="wrap">
     <h2 class="h-px">BONUS STAGE</h2>
     <div class="cards">
-      <a class="card" href="https://kang666-hub.github.io/fpv-trainer/">
+      <a class="card" href="https://kang666-hub.github.io/fpv-trainer/" target="_blank" rel="noopener">
         <h3 data-i18n="bonus.trainer.title">花飛訓練平台</h3>
         <p data-i18n="bonus.trainer.desc">3D 物理示範打桿與推力分解，含訓練菜單與自由練習。</p>
         <span class="go">PLAY ▶</span>
       </a>
-      <a class="card yellow" href="https://kang666-hub.github.io/fpvBattery/">
+      <a class="card yellow" href="https://kang666-hub.github.io/fpvBattery/" target="_blank" rel="noopener">
         <h3>fpvBattery</h3>
         <p data-i18n="bonus.battery.desc">鋰電池電壓參考與功率計算。</p>
         <span class="go">PLAY ▶</span>
@@ -135,7 +154,7 @@
     <p class="count blink">9</p>
     <p class="sub" data-i18n="contact.sub">FPV 拍攝 · 工程空拍 · 品牌合作</p>
     <div class="btns">
-      <a class="btn btn-pink" href="https://instagram.com/knight0114">IG @knight0114</a>
+      <a class="btn btn-pink" href="https://instagram.com/knight0114" target="_blank" rel="noopener">IG @knight0114</a>
       <a class="btn btn-line" href="mailto:knight0114@gmail.com">knight0114@gmail.com</a>
     </div>
   </div>

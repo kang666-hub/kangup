@@ -26,7 +26,7 @@ test('i18n.js 的 zh 與 en 字典 key 完全一致，且值皆非空', () => {
 });
 
 test('HTML 中每個 data-i18n key 都存在於字典', () => {
-  for (const page of ['index.html', 'fpv/index.html', 'tools/index.html']) {
+  for (const page of ['index.html', 'fpv/index.html', 'tools/index.html', '404.html']) {
     const html = readFileSync(path.join(ROOT, page), 'utf8');
     const keys = [...html.matchAll(/data-i18n(?:-html|-content|-alt|-aria)?="([^"]+)"/g)].map((m) => m[1]);
     assert.ok(keys.length > 0, `${page} 沒有任何 data-i18n`);

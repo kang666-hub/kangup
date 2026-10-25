@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="nf.title">找不到頁面｜KANG</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070d">
+<link rel="icon" href="/assets/kang_favicon_v2.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/press-start-2p.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/noto-sans-tc-wght.woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="modulepreload" href="/js/i18n.js">
+<link rel="modulepreload" href="/js/sfx.js">
+<link rel="modulepreload" href="/js/notfound.js">
+<script type="module" src="/js/i18n.js"></script>
+<script type="module" src="/js/sfx.js"></script>
+<script type="module" src="/js/notfound.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav">
+    <a class="logo" href="/">KANG</a>
+    <div class="nav-links">
+      <a href="/#works" data-i18n="nav.works">作品</a>
+      <a href="/tools/" data-i18n="nav.tools">工具</a>
+      <a href="/#contact" data-i18n="nav.contact">合作</a>
+      <button type="button" class="sfx" id="sfx-toggle" aria-pressed="true" aria-label="音效開關 / Toggle sound" data-i18n-aria="sfx.aria"><span aria-hidden="true">🔊</span></button>
+      <button type="button" class="lang" id="lang-toggle" aria-label="切換語言 / Switch language"><span class="l-zh">中</span> / <span class="l-en">EN</span></button>
+      <a class="ig" href="https://instagram.com/knight0114" target="_blank" rel="noopener">IG ▶</a>
+    </div>
+  </nav>
+</header>
+
+<main class="gameover" id="gameover">
+  <div class="wrap">
+    <div class="crt"><div class="screen">
+      <div class="gtitle">GAME OVER</div>
+      <div class="gcode">404 · STAGE NOT FOUND</div>
+      <div class="chars">
+        <img src="/assets/kang_engineer_static_v2.png" width="480" height="480" alt="">
+        <img class="hit" src="/assets/kang_avatar_static_v2.png" width="480" height="480" alt="">
+        <img src="/assets/kang_boxing_guard_side.png" width="360" height="360" alt="">
+      </div>
+    </div></div>
+    <h1 data-i18n="nf.h1">這一關不存在</h1>
+    <p data-i18n="nf.body">網址可能打錯了，或是這頁已經搬家。</p>
+    <div class="cont">CONTINUE?<span class="n" id="nf-count">9</span></div>
+    <div class="btns">
+      <a class="btn btn-yellow" href="/" data-i18n="nf.home">INSERT COIN · 回首頁</a>
+      <a class="btn btn-line" href="/#works" data-i18n="nf.works">看作品</a>
+    </div>
+    <p class="ghint" id="nf-hint">9 秒後自動回首頁</p>
+  </div>
+</main>
+
+<footer class="site-footer">© 2026 KANG · KANGUP.COM</footer>
+</body>
+</html>

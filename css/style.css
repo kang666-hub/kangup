@@ -1,11 +1,14 @@
 /* KANG 個人網站共用樣式（色彩取自 A2 設計稿） */
+/* 自架字型：新增中文後跑 python3 make_fonts.py 重新產生子集 */
+@font-face{font-family:'Press Start 2P';src:url('../assets/fonts/press-start-2p.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Noto Sans TC';src:url('../assets/fonts/noto-sans-tc-wght.woff2') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
 :root{
   --bg:#07070d;--panel:#1b1b28;--panel-2:#0e0e1a;--line:#2c2c40;--marquee:#12001f;
   --pink:#ff3d9a;--cyan:#3df5ff;--yellow:#ffe14d;--orange:#ffb547;--text:#e9ecff;--muted:#b9bfdf;
   --px:'Press Start 2P',monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-serif;min-height:100vh;overflow-x:hidden}
 a{color:var(--cyan)}a:hover{color:#fff}
 img{image-rendering:pixelated}
@@ -136,6 +139,7 @@ footer.site-footer{padding:28px 24px;text-align:center;font-family:var(--px);fon
 .fleet{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
 .fleet li{background:var(--panel);border-left:6px solid var(--cyan);padding:14px 16px;font-weight:700}
 .noscript{color:var(--muted)}
+.mt-16{margin-top:16px}.mt-20{margin-top:20px}
 
 @media (max-width:600px){
   section{padding:48px 16px}
@@ -190,3 +194,29 @@ html[lang="zh-Hant"] .lang .l-zh,html[lang="en"] .lang .l-en{font-weight:900;col
 .js .nav-links .sfx{display:inline-block}
 .sfx:hover{border-color:var(--cyan)}
 .sfx.off{opacity:.6}
+
+/* 404（GAME OVER） */
+.gameover{min-height:calc(100vh - 140px);display:flex;align-items:center;justify-content:center;padding:72px 24px;text-align:center}
+.gameover .wrap{display:flex;flex-direction:column;align-items:center;gap:26px;max-width:760px}
+.gameover .crt{background:var(--panel);border-radius:22px;padding:18px;box-shadow:inset 0 0 0 4px var(--line),0 0 40px rgba(255,61,154,.18)}
+.gameover .screen{padding:40px 28px;position:relative}
+.gameover .screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0,rgba(0,0,0,.28) 1px,transparent 1px,transparent 3px)}
+.gameover .crt::after{display:none}
+.gameover .gtitle{font-family:var(--px);font-size:44px;color:var(--pink);text-shadow:0 0 22px rgba(255,61,154,.8),4px 4px 0 #5a0030;line-height:1.3}
+.gameover .gcode{font-family:var(--px);font-size:14px;color:var(--cyan);margin-top:22px}
+.gameover .chars{display:flex;justify-content:center;gap:14px;margin-top:26px}
+.gameover .chars img{width:84px;height:84px;object-fit:cover;border:3px solid var(--line);filter:grayscale(1) brightness(.55)}
+.gameover .chars img.hit{filter:none;border-color:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.gameover h1{font-size:30px;font-weight:900;color:#fff}
+.gameover p{font-size:17px;line-height:1.7;color:var(--muted)}
+.gameover .cont{font-family:var(--px);font-size:22px;color:var(--yellow);line-height:1.6}
+.gameover .cont .n{color:var(--pink);display:block;font-size:30px;margin-top:8px}
+.gameover .btns{justify-content:center}
+.gameover .ghint{font-size:13px;color:#8a8fb0}
+.gameover.static .cont .n,.gameover.static .ghint{display:none}   /* 減少動態：不倒數，只留按鈕 */
+@media (max-width:600px){
+  .gameover{padding:48px 16px}
+  .gameover .gtitle{font-size:26px}.gameover .gcode{font-size:10px}.gameover h1{font-size:22px}.gameover p{font-size:15px}
+  .gameover .cont{font-size:16px}.gameover .cont .n{font-size:24px}.gameover .screen{padding:28px 16px}
+  .gameover .chars img{width:64px;height:64px}
+}

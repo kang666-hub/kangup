@@ -30,6 +30,13 @@ export const DICT = {
     'tools.title': '工具區｜KANG',
     'tools.desc': 'KANG 自己寫的 FPV 工具：花飛訓練平台、fpvBattery 電池計算。',
     'tools.ogdesc': '花飛訓練平台、fpvBattery 電池計算。',
+    'og.image.alt': 'KANG 的像素風分享圖：Engineered to fly. Built to fight.，三個角色依序是工程、FPV、拳擊',
+    'nf.title': '找不到頁面｜KANG',
+    'nf.h1': '這一關不存在',
+    'nf.body': '網址可能打錯了，或是這頁已經搬家。',
+    'nf.home': 'INSERT COIN · 回首頁',
+    'nf.works': '看作品',
+    'nf.hint': '{n} 秒後自動回首頁',
   },
   en: {
     'nav.works': 'Works', 'nav.tools': 'Tools', 'nav.contact': 'Contact',
@@ -61,6 +68,13 @@ export const DICT = {
     'tools.title': 'Tools｜KANG',
     'tools.desc': 'Free FPV tools built by KANG: FPV Freestyle Trainer and fpvBattery.',
     'tools.ogdesc': 'Free FPV tools built by KANG: FPV Freestyle Trainer and fpvBattery.',
+    'og.image.alt': 'Pixel-art share image: "Engineered to fly. Built to fight." with three characters — Engineer, FPV pilot and Boxer',
+    'nf.title': 'Page not found｜KANG',
+    'nf.h1': 'Stage not found',
+    'nf.body': "This stage doesn't exist — the page may have moved.",
+    'nf.home': 'INSERT COIN · Home',
+    'nf.works': 'See works',
+    'nf.hint': 'Returning home in {n}s',
   },
 };
 

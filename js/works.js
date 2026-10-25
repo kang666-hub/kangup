@@ -23,6 +23,7 @@ function renderScores(list, mount) {
   items.forEach((w, i) => {
     const a = el('a', 'row');
     a.href = w.href;
+    a.target = '_blank'; a.rel = 'noopener';
     a.append(el('span', 'rank', RANK[i] || `${i + 1}TH`));
     const th = el('span', 'th');                                    // 小縮圖（96px 寬、16:9）；沒有縮圖就留空框，版面不跳
     if (w.thumb) {
@@ -46,6 +47,7 @@ function renderCards(list, mount) {
   list.filter((w) => w.track === 'fpv').sort((a, b) => (a.order ?? 99) - (b.order ?? 99)).forEach((w) => {
     const a = el('a', 'card');
     a.href = w.href;
+    a.target = '_blank'; a.rel = 'noopener';
     const thumb = el('div', 'thumb');
     if (w.thumb) {
       const img = el('img');
@@ -71,6 +73,7 @@ if (mount) {
     if (!list) {                                                  // 載入失敗：改導向 IG
       const a = el('a', 'noscript', t('works.error'));
       a.href = 'https://instagram.com/knight0114';
+      a.target = '_blank'; a.rel = 'noopener';
       mount.append(a);
       return;
     }
