@@ -55,10 +55,10 @@ KANG 個人品牌網站。純 HTML／CSS／ES modules，無框架、無建置、
 
 ## 本機預覽與測試
 ```
-python3 -m http.server 8201 --bind 0.0.0.0
+python3 -m http.server 8201 --bind 100.119.123.59
 node --test
 ```
-埠號 8201 已登記在 `~/Documents/claude工作區/PORTS.md`（個人品牌 8200–8299 區段）；不要用 8000（監造系統占用）。Tailscale 裝置可開 `http://100.119.123.59:8201/`。
+埠號 8201 已登記在 `~/Documents/claude工作區/PORTS.md`（個人品牌 8200–8299 區段）；不要用 8000（監造系統占用）。只綁 Tailscale IP，Tailscale 裝置可開 `http://100.119.123.59:8201/`（不要綁 0.0.0.0：http.server 會把 `.git/` 一起開放）。
 
 所有路徑皆為相對路徑，可同時在 `kang666-hub.github.io/kangup/` 與 `kangup.com` 運作。
 **例外：`404.html` 用根目錄絕對路徑**（`/css/…`），因為 GitHub Pages 會在任何深度的網址回傳它；所以這一頁只在 `kangup.com` 正常，在 `github.io/kangup/` 子路徑下樣式會壞。
