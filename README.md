@@ -5,6 +5,7 @@ KANG 個人品牌網站。純 HTML／CSS／ES modules，無框架、無建置、
 ## 結構
 - `index.html` 首頁（A2「街機機台」版型）
 - `fpv/` FPV 作品集、`tools/` 工具區
+- `fpv/notes/` 文章區（索引頁＋每篇一個資料夾；`notes.css` 文章專用樣式，不套像素風、用系統字型）；`fpv/notes/template/` 是文章模板（noindex、不進 sitemap）
 - `css/style.css` 共用樣式（色彩用 CSS 變數）
 - `js/select.js` 選角互動、`js/works.js` 讀 `data/works.json` 產生作品清單
 - `assets/` 像素素材（自 `01_pixel-avatar/` 與 `03_website/assets/` 複製）
@@ -35,10 +36,29 @@ KANG 個人品牌網站。純 HTML／CSS／ES modules，無框架、無建置、
 ### 待辦
 - **Select Your Fighter 三機影片**（三台 GEPRC 共用一顆 O4 Pro）：還沒拍；拍好後用上面的流程新增一筆（原本 `works.json` 裡的 `select-your-fighter` 已被第 1 筆 `cinebot25-v2-flight` 取代）。
 
+## 新增一篇文章（/fpv/notes/）
+文章頁不載入 `style.css`、`i18n.js` 等站上檔案，只用 `fpv/notes/notes.css`，所以**不需要**跑 `make_fonts.py`，中文字不受字型子集限制。
+
+1. **複製模板**：把 `fpv/notes/template/` 整個資料夾複製成 `fpv/notes/<文章代稱>/`（代稱用小寫英文與連字號，如 `why-props-matter`；網址會是 `/fpv/notes/why-props-matter/`）。**資料夾名稱不要用底線開頭**（GitHub Pages 會略過底線開頭的資料夾）。
+2. **改 `<文章代稱>/index.html` 的這些欄位**：
+   - `<title>`、`<meta name="description">`（一到兩句結論）
+   - `og:title`、`og:description`、`twitter:title`、`twitter:description`（內容與上面一致）
+   - `og:url`、`<link rel="canonical">`：改成 `https://kangup.com/fpv/notes/<文章代稱>/`
+   - `article:published_time` 與頁面內 `<time datetime>`（格式 `YYYY-MM-DD`）
+   - `<h1>`（問題句，整頁只能有一個）、「結論」段、各個 `<h2>` 內文、`English Summary`、`相關連結`
+   - 若要自訂分享圖，改 `og:image`／`twitter:image`（預設用站上共用分享圖）
+3. **拿掉 noindex**：刪掉 `<meta name="robots" content="noindex">` 那一行與它上面的註解。
+4. **更新索引頁** `fpv/notes/index.html`：在 `<ul class="note-list">` 裡貼一筆（註解裡有範例，最新的放最上面），填日期、標題連結（`href="<文章代稱>/"`）、一句摘要；第一篇上線時，**同時刪掉**「第一篇準備中」那一行 `<p class="empty">`。
+5. **更新 `sitemap.xml`**：在 `https://kangup.com/fpv/notes/` 那筆後面加一筆 `<url><loc>https://kangup.com/fpv/notes/<文章代稱>/</loc></url>`（只放 `loc`，文章區沒有英文版，不用 hreflang）。**模板頁（`/fpv/notes/template/`）永遠不進 sitemap、索引頁也不連到它。**
+6. **檢查**：`node --test` 全過；用 375px 寬打開新文章，確認沒有水平捲軸；每頁只有一個 `<h1>`。
+7. commit、經 Kang 同意後才 push。
+
 ## 本機預覽與測試
 ```
-python3 -m http.server 8000
+python3 -m http.server 8201 --bind 0.0.0.0
 node --test
 ```
+埠號 8201 已登記在 `~/Documents/claude工作區/PORTS.md`（個人品牌 8200–8299 區段）；不要用 8000（監造系統占用）。Tailscale 裝置可開 `http://100.119.123.59:8201/`。
+
 所有路徑皆為相對路徑，可同時在 `kang666-hub.github.io/kangup/` 與 `kangup.com` 運作。
 **例外：`404.html` 用根目錄絕對路徑**（`/css/…`），因為 GitHub Pages 會在任何深度的網址回傳它；所以這一頁只在 `kangup.com` 正常，在 `github.io/kangup/` 子路徑下樣式會壞。

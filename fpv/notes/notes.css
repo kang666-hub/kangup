@@ -1,0 +1,43 @@
+/* /fpv/notes/ 文章區共用樣式：乾淨好讀，不套像素風；用系統字型，不載入站上的字型子集（文章字元不受子集限制） */
+:root{--bg:#fff;--fg:#1c1e26;--muted:#5b6070;--line:#dfe2ea;--link:#0b5fd1;--accent:#c4166b;--soft:#f4f6fa;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#10121a;--fg:#e8eaf2;--muted:#a3a9bd;--line:#2a2e3d;--link:#7db4ff;--accent:#ff7ab8;--soft:#181b26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.site-bar{border-bottom:1px solid var(--line)}
+.site-bar nav{max-width:720px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.site-bar a{text-decoration:none;color:var(--muted);font-weight:600}
+.site-bar a:hover{color:var(--fg)}
+.site-bar a.here{color:var(--fg)}
+main{max-width:720px;margin:0 auto;padding:36px 20px 64px}
+h1{margin:0 0 12px;font-size:30px;line-height:1.4}
+h2{margin:44px 0 12px;font-size:22px;line-height:1.5}
+h3{margin:28px 0 8px;font-size:18px}
+p{margin:0 0 18px}
+ul,ol{margin:0 0 18px;padding-left:1.4em}
+li{margin:0 0 6px}
+.meta{margin:0 0 28px;color:var(--muted);font-size:14px}
+.lead{margin:0 0 8px;font-size:19px;color:var(--muted)}
+.conclusion{margin:0 0 8px;padding:16px 18px;background:var(--soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0}
+.conclusion h2{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.conclusion p{margin:0}
+.summary-en{padding:16px 18px;border:1px solid var(--line);border-radius:6px}
+.summary-en p:last-child{margin-bottom:0}
+.note-list{list-style:none;margin:0;padding:0}
+.note-list li{margin:0;padding:22px 0;border-bottom:1px solid var(--line)}
+.note-list h2{margin:0 0 6px;font-size:20px}
+.note-list h2 a{text-decoration:none}
+.note-list h2 a:hover{text-decoration:underline}
+.note-list time{display:block;margin-bottom:6px;color:var(--muted);font-size:14px}
+.note-list p{margin:0;color:var(--muted)}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:6px;color:var(--muted)}
+.site-foot{max-width:720px;margin:0 auto;padding:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media (max-width:600px){
+  body{font-size:16px}
+  h1{font-size:24px}
+  h2{font-size:20px}
+  main{padding:28px 16px 48px}
+  .site-bar nav{padding:12px 16px}
+  .site-foot{padding:16px}
+}

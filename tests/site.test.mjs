@@ -228,3 +228,53 @@ test('每個 module script 前都有對應的 modulepreload', () => {
     for (const m of t.matchAll(/<script type="module" src="([^"]+)">/g)) assert.ok(t.includes(`<link rel="modulepreload" href="${m[1]}">`), `${f} 缺 ${m[1]} 的 modulepreload`);
   }
 });
+
+// ── /fpv/notes/ 文章區（第一階段）──
+const NOTE_PAGES = ['fpv/notes/index.html', 'fpv/notes/template/index.html'];
+
+test('文章區兩頁：單一 h1、meta description 非空、og 標籤、不載入站上 JS／像素字型', () => {
+  for (const f of NOTE_PAGES) {
+    const t = read(f);
+    assert.equal((t.match(/<h1[\s>]/g) || []).length, 1, `${f} h1 數量`);
+    const d = t.match(/<meta name="description" content="([^"]*)"/);
+    assert.ok(d && d[1].trim().length > 0, `${f} meta description`);
+    for (const k of ['og:title', 'og:description', 'og:image', 'og:url', 'twitter:card']) assert.ok(t.includes(k), `${f} 缺 ${k}`);
+    assert.ok(!/<script/.test(t), `${f} 不該有 script`);
+    assert.ok(!/press-start|style\.css/.test(t), `${f} 不該套像素風`);
+    assert.match(t, /<html lang="zh-Hant">/);
+  }
+});
+
+test('文章區引用的本地檔案都存在', () => {
+  for (const f of NOTE_PAGES) {
+    const file = path.join(ROOT, f);
+    for (const m of read(f).replace(/<!--[\s\S]*?-->/g, '').matchAll(/(?:src|href)="([^"]+)"/g)) {
+      const r = m[1];
+      if (/^(https?:|mailto:|#|data:)/.test(r)) continue;
+      const clean = r.split('#')[0].split('?')[0];
+      if (!clean) continue;
+      let target = path.resolve(path.dirname(file), clean);
+      if (clean.endsWith('/')) target = path.join(target, 'index.html');
+      assert.ok(existsSync(target), `${f} 引用不存在：${r}`);
+    }
+  }
+});
+
+test('模板頁 noindex 且不在 sitemap；索引頁不 noindex、在 sitemap、不連到模板', () => {
+  assert.match(read('fpv/notes/template/index.html'), /<meta name="robots" content="noindex">/);
+  const idx = read('fpv/notes/index.html');
+  assert.ok(!/noindex/.test(idx.replace(/<!--[\s\S]*?-->/g, '')), '索引頁不該 noindex');
+  assert.ok(!/template/.test(idx.replace(/<!--[\s\S]*?-->/g, '')), '索引頁不該連到模板');
+  const sm = read('sitemap.xml');
+  assert.ok(sm.includes('<loc>https://kangup.com/fpv/notes/</loc>'));
+  assert.ok(!/template/.test(sm), 'sitemap 不該含模板頁');
+});
+
+test('模板頁含：結論、English Summary、相關連結', () => {
+  const t = read('fpv/notes/template/index.html');
+  for (const k of ['>結論<', 'English Summary', '>相關連結<', 'lang="en"']) assert.ok(t.includes(k), `模板缺 ${k}`);
+});
+
+test('首頁有連到 fpv/notes/ 的入口', () => {
+  assert.match(read('index.html'), /<a class="card" href="fpv\/notes\/">/);
+});
