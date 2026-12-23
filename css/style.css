@@ -116,6 +116,7 @@ html:not(.js) .sel{opacity:1;cursor:default}
 .card .thumb{aspect-ratio:16/9;background:var(--panel-2);border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;overflow:hidden}
 .card .thumb img{width:100%;height:100%;object-fit:cover;image-rendering:auto}   /* 照片縮圖用平滑縮放（全站的 pixelated 是給像素圖用的，縮小 960×540 照片會鋸齒） */
 .card .thumb.has-img{border:0}
+.card .thumb.tall{aspect-ratio:9/16;width:min(200px,100%);align-self:center}   /* 直式 Shorts 縮圖：限寬，避免撐太高 */
 .card.soon{opacity:.85}
 .card.soon .go{color:var(--muted)}
 
